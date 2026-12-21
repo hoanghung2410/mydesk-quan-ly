@@ -49,7 +49,16 @@ function exportPayroll(){let rows=[];db.months.forEach(m=>m.shifts.forEach(s=>s.
 function exportAll(){wbExport('Du_lieu_quan_ly.xlsx',[['Cho vay',db.loans.map(x=>({Nguoi_vay:x.name,So_tien:x.amount,Da_tra:x.paid||0,Ghi_chu:x.note}))],['Lich hoc',db.schedule],['Cham luong',db.months.flatMap(m=>m.shifts.map(s=>({Thang:m.title,Ca:s.shift,So_cong:s.marks.filter(Boolean).length,Luong_ca:s.rate,Tien_luong:s.marks.filter(Boolean).length*s.rate})))]] )}
 function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mydesk_backup.json';a.click();URL.revokeObjectURL(a.href)}
 function readFile(cb){let i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls';i.onchange=()=>{let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{try{cb(XLSX.read(e.target.result,{type:'array'}))}catch(err){alert('Không đọc được file Excel')}};r.readAsArrayBuffer(f)};i.click()}
-function importLoan(){readFile(w=>{let a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1});let rows=a.slice(4).filter(r=>r[1]);if(!confirm('Thay danh sách khoản vay hiện tại bằng '+rows.length+' dòng trong file?'))return;db.loans=rows.map((r,i)=>({id:Date.now()+i,name:String(r[1]),amount:Number(r[2]||0),note:r[3]||'',paid:0}));persist();render()})}
+function excelDateToVN(value){
+ if(value===null||value===undefined||value==='')return '';
+ if(value instanceof Date&&!isNaN(value))return value.toLocaleDateString('vi-VN');
+ // Excel date serial (1900 date system), e.g. 46288
+ if(typeof value==='number'&&value>20000&&value<80000){let d=new Date(Date.UTC(1899,11,30)+Math.floor(value)*86400000);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear()}
+ if(typeof value==='string'&&/^\d{5}(\.\d+)?$/.test(value.trim()))return excelDateToVN(Number(value));
+ if(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}/.test(value)){let d=new Date(value);if(!isNaN(d))return d.toLocaleDateString('vi-VN')}
+ return String(value);
+}
+function importLoan(){readFile(w=>{let a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:true});let rows=a.slice(4).filter(r=>r[1]);if(!confirm('Thay danh sách khoản vay hiện tại bằng '+rows.length+' dòng trong file?'))return;db.loans=rows.map((r,i)=>({id:Date.now()+i,name:String(r[1]),amount:Number(r[2]||0),note:excelDateToVN(r[3]),paid:0}));persist();render()})}
 function importSchedule(){readFile(w=>{let a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1});let rows=a.slice(3,10);if(!confirm('Thay lịch học hiện tại bằng dữ liệu trong file?'))return;db.schedule=rows.filter(r=>r[0]).map(r=>({day:r[0],morning:r[1]||'',afternoon:r[2]||'',evening:r[3]||'',date:r[4]||''}));persist();render()})}
 function importPayroll(){readFile(w=>{let s=w.Sheets[w.SheetNames[0]],a=XLSX.utils.sheet_to_json(s,{header:1}),months=[];for(let r=0;r<a.length;r++){if(a[r][0]==='CA'&&String(a[r][1]||'').includes('LƯƠNG THÁNG')){let m={title:a[r][1],days:(a[r+1]||[]).slice(1,32),shifts:[]};for(let k=r+2;k<r+5;k++){let row=a[k]||[];if(row[0])m.shifts.push({shift:Number(row[0]),marks:Array.from({length:31},(_,i)=>row[i+1]==='X'),rate:Number(row[32]||0)})}months.push(m)}}if(!months.length){alert('Không tìm thấy cấu trúc bảng chấm lương phù hợp.');return}if(!confirm('Thay toàn bộ bảng chấm lương bằng '+months.length+' tháng từ file?'))return;db.months=months;selectedMonth=months.length-1;persist();render()})}
 render();
