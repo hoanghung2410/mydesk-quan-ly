@@ -1,0 +1,57 @@
+MYDESK – PHIÊN BẢN ĐỒNG BỘ SUPABASE
+
+MỤC TIÊU
+- Nhiều điện thoại/máy tính đăng nhập cùng một tài khoản MyDesk sẽ dùng chung dữ liệu cho vay, lịch học và chấm lương.
+- Các chỉnh sửa được lưu lên Supabase; Realtime gửi thay đổi sang thiết bị khác.
+- Website vẫn triển khai bằng GitHub Pages như trước.
+
+A. TẠO SUPABASE PROJECT
+1. Mở https://supabase.com và đăng ký/đăng nhập.
+2. Chọn New project, đặt tên MyDesk, tạo mật khẩu database mạnh và chọn region gần Việt Nam nếu có.
+3. Chờ project khởi tạo.
+4. Vào Project Settings > API (hoặc Connect/API Keys tùy giao diện).
+5. Sao chép Project URL và anon/public key (có thể hiện là publishable key).
+   KHÔNG sao chép hoặc đưa service_role/secret key vào website.
+
+B. TẠO BẢNG VÀ QUYỀN
+1. Vào SQL Editor > New query.
+2. Mở file supabase_setup.sql trong gói này, sao chép toàn bộ nội dung.
+3. Dán vào SQL Editor và nhấn Run.
+4. Kiểm tra Table Editor có bảng public.mydesk_data.
+5. Nếu Realtime chưa hoạt động, vào Database > Publications/Realtime và bật bảng mydesk_data cho supabase_realtime.
+
+C. CẬP NHẬT GITHUB PAGES
+1. Thay file index.html cũ trong repository bằng index.html trong gói này.
+2. Commit changes trên nhánh main.
+3. Chờ GitHub Pages deploy hoàn tất.
+
+D. KẾT NỐI THIẾT BỊ ĐẦU TIÊN
+1. Mở website GitHub Pages.
+2. Nhấn nút ☁ Đồng bộ.
+3. Dán Project URL và anon/public key.
+4. Nhập email và mật khẩu.
+5. Nếu chưa có tài khoản, nhấn Tạo tài khoản. Nếu Supabase yêu cầu xác nhận email, mở email xác nhận rồi quay lại đăng nhập.
+6. Lần đăng nhập đầu tiên, MyDesk sẽ đưa dữ liệu đang có trên thiết bị vào cloud nếu tài khoản chưa có dữ liệu trên Supabase.
+
+E. KẾT NỐI THIẾT BỊ THỨ HAI
+1. Mở cùng website trên thiết bị thứ hai.
+2. Nhấn ☁ Đồng bộ.
+3. Nhập CÙNG Project URL, anon/public key, email và mật khẩu.
+4. Dữ liệu được tải từ Supabase. Các thay đổi sau đó sẽ đồng bộ giữa các thiết bị.
+
+LƯU Ý QUAN TRỌNG
+- Dữ liệu hiện tại trong localStorage của điện thoại cũ không tự xuất hiện trên điện thoại mới cho đến khi thiết bị cũ đăng nhập và tải dữ liệu lên Supabase.
+- Lần đầu đăng nhập trên thiết bị có dữ liệu cục bộ và tài khoản cloud chưa có bản ghi, dữ liệu cục bộ sẽ được dùng để khởi tạo cloud.
+- Khi cloud đã có dữ liệu, dữ liệu cloud là nguồn chính; đăng nhập trên thiết bị khác sẽ tải dữ liệu cloud về và thay dữ liệu cục bộ trên thiết bị đó.
+- Dùng chung một tài khoản MyDesk cho các thiết bị muốn đồng bộ cùng một bộ dữ liệu.
+- Không chia sẻ email/mật khẩu Supabase hoặc key riêng tư. Anon/publishable key được thiết kế để dùng ở client khi đã bật RLS đúng như SQL.
+- Không dùng service_role key trong HTML.
+- Dữ liệu vẫn có nút Sao lưu JSON và Xuất Excel. Nên sao lưu trước khi nhập Excel hoặc thay đổi lớn.
+- Phiên bản này dùng một bản dữ liệu JSON cho mỗi tài khoản để đơn giản hóa đồng bộ. Nếu nhiều thiết bị sửa cùng lúc đúng một thời điểm, lần lưu sau có thể ghi đè lần lưu trước; nên tránh sửa đồng thời cùng lúc.
+
+
+GIAO DIEN RESPONSIVE
+- Bản cập nhật giao diện tự thích ứng PC, tablet và điện thoại.
+- Điện thoại: thanh điều hướng cố định phía dưới, thẻ thống kê co giãn, biểu mẫu một cột.
+- Bảng chấm lương và lịch học có cuộn ngang để không làm vỡ bố cục.
+- PC: sidebar và bố cục nhiều cột; tablet: sidebar thu gọn.
