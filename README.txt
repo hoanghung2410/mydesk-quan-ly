@@ -1,1 +1,0 @@
-MyDesk phiên bản đồng bộ Supabase. Xem HUONG_DAN_SUPABASE.txt và chạy supabase_setup.sql trước khi kết nối. index.html là website cần đưa lên GitHub Pages.
