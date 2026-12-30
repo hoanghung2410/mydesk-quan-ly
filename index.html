@@ -44,8 +44,34 @@ main{max-width:1800px;margin:0 auto;width:100%;padding:clamp(18px,3vw,42px) clam
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent}input,select,textarea{font-size:16px}::selection{background:#dcdcff;color:#25245f}
 .timetable{min-width:680px}.timetable th,.timetable td{vertical-align:middle}.timetable td:first-child{font-weight:700}.timetable-session{display:flex;flex-direction:column;gap:3px;min-width:105px;background:#f2f3ff;border:1px solid #e6e7ff;border-radius:9px;padding:8px 9px;color:#4f4dcc;font-size:12px}.timetable-session b{font-size:11px}.timetable-session span{font-variant-numeric:tabular-nums;font-weight:650}.timetable-session small{color:var(--muted);white-space:normal}.timetable-empty{color:#a0a5b2}#scheduleEditorDialog{width:min(920px,calc(100% - 24px));max-width:920px;max-height:88vh}.schedule-modal{max-height:82vh;overflow:auto}.schedule-modal dialog{width:min(900px,calc(100% - 20px))}.schedule-edit-table{min-width:760px}.schedule-edit-table th,.schedule-edit-table td{vertical-align:top;padding:8px}.schedule-edit-table td{min-width:135px}.edit-check{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:7px}.edit-time{display:block;width:100%;padding:7px;margin:4px 0}.edit-note{width:100%;padding:7px;margin-top:4px}@media(max-width:600px){.schedule-modal{padding:15px}.timetable{min-width:620px}}
 .timetable{min-width:680px}.timetable th,.timetable td{vertical-align:middle}.timetable td:first-child{font-weight:700}.timetable-session{display:flex;flex-direction:column;gap:3px;min-width:105px;background:#f2f3ff;border:1px solid #e6e7ff;border-radius:9px;padding:8px 9px;color:#4f4dcc;font-size:12px}.timetable-session b{font-size:11px}.timetable-session span{font-variant-numeric:tabular-nums;font-weight:650}.timetable-session small{color:var(--muted);white-space:normal}.timetable-empty{color:#a0a5b2}#scheduleEditorDialog{width:min(920px,calc(100% - 24px));max-width:920px;max-height:88vh}.schedule-modal{max-height:82vh;overflow:auto}.schedule-edit-table{min-width:760px}.schedule-edit-table th,.schedule-edit-table td{vertical-align:top;padding:8px}.schedule-edit-table td{min-width:135px}.edit-check{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:7px}.edit-time{display:block;width:100%;padding:7px;margin:4px 0}.edit-note{width:100%;padding:7px;margin-top:4px}@media(max-width:600px){.schedule-modal{padding:15px}.timetable{min-width:620px}}
+
+/* Desktop sidebar toggle + fit-all-days payroll layout */
+.sidebar-toggle{width:30px;height:30px;min-height:30px;flex:0 0 30px;padding:0;border:1px solid #41466d;border-radius:9px;background:#292e52;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center}
+.side{transition:flex-basis .22s ease,width .22s ease,padding .22s ease}
+.app.sidebar-collapsed .side{width:78px;flex:0 0 78px;padding:22px 9px;align-items:center}
+.app.sidebar-collapsed .brand{padding:0;gap:7px;flex-direction:column}
+.app.sidebar-collapsed .brandtxt,.app.sidebar-collapsed .navtxt,.app.sidebar-collapsed .sidefoot{display:none}
+.app.sidebar-collapsed .nav{width:100%}
+.app.sidebar-collapsed .nav button{text-align:center;padding:13px 4px;font-size:0}
+.app.sidebar-collapsed .nav button:first-letter{font-size:19px}
+.app.sidebar-collapsed .sidebar-toggle{transform:rotate(180deg)}
+.payrollgrid{overflow:visible;width:100%}
+.payrollgrid table.payroll-fit{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+.payroll-fit .payroll-label-col{width:78px}
+.payroll-fit .payroll-rate-col{width:76px}
+.payroll-fit .payroll-count-col{width:54px}
+.payroll-fit .payroll-total-col{width:94px}
+.payroll-fit th,.payroll-fit td{padding:6px 2px;font-size:11px;text-align:center;white-space:normal;overflow:hidden}
+.payroll-fit th:first-child,.payroll-fit td:first-child{width:78px;text-align:left;padding-left:7px}
+.payroll-fit th:not(:first-child):not(:nth-last-child(-n+3)){font-size:10px;padding:5px 0}
+.payroll-fit .mark{width:clamp(18px,2vw,25px);height:clamp(20px,2vw,25px);min-height:20px;padding:0;border-radius:6px;font-size:11px}
+.payroll-fit input.input{width:100%!important;max-width:100%;min-width:0;padding:4px 1px!important;font-size:10px;text-align:center;border-radius:6px}
+.payroll-fit .salary{font-size:10px;overflow-wrap:anywhere}
+@media(max-width:1100px) and (min-width:701px){.payroll-fit .payroll-label-col{width:65px}.payroll-fit .payroll-rate-col{width:65px}.payroll-fit .payroll-count-col{width:42px}.payroll-fit .payroll-total-col{width:78px}.payroll-fit th,.payroll-fit td{padding:5px 1px}.payroll-fit .mark{width:19px;height:21px}}
+@media(max-width:700px){.sidebar-toggle{display:none}.app.sidebar-collapsed .side{width:100%;flex-basis:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));align-items:stretch}.app.sidebar-collapsed .brandtxt,.app.sidebar-collapsed .navtxt{display:none}.payrollgrid{overflow-x:auto}.payrollgrid table.payroll-fit{min-width:900px;table-layout:auto}.payroll-fit th,.payroll-fit td{padding:7px 4px;white-space:nowrap}.payroll-fit input.input{width:58px!important;padding:6px!important;font-size:14px}.payroll-fit .mark{width:27px;height:27px}}
+
 </style></head><body><div class="app">
-<aside class="side"><div class="brand"><div class="logo">✦</div><div class="brandtxt"><b>MyDesk</b><small>QUẢN LÝ CÁ NHÂN</small></div></div>
+<aside class="side"><div class="brand"><button class="sidebar-toggle" id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="Thu gọn hoặc mở rộng menu" title="Thu gọn / mở rộng menu">‹</button><div class="logo">✦</div><div class="brandtxt"><b>MyDesk</b><small>QUẢN LÝ CÁ NHÂN</small></div></div>
 <nav class="nav"><button class="active" data-tab="overview">⌂ <span class="navtxt">Tổng quan</span></button><button data-tab="loans">↗ <span class="navtxt">Sổ cho vay</span></button><button data-tab="schedule">▦ <span class="navtxt">Lịch học</span></button><button data-tab="payroll">◷ <span class="navtxt">Chấm lương</span></button></nav>
 <div class="sidefoot">Dữ liệu được lưu trên trình duyệt này.</div></aside>
 <main><div class="top"><div><div class="eyebrow">WORKSPACE / PERSONAL</div><h1 id="pageTitle">Tổng quan</h1><div class="sub" id="pageSub">Theo dõi các thông tin quan trọng trong một nơi.</div></div><div class="actions"><span id="cloudStatus" class="pill" style="background:#fff3d8;color:#956000">Chưa kết nối</span><button class="outline" onclick="openCloudSettings()">☁ Đồng bộ</button><button class="outline" onclick="exportAll()">⇩ Xuất dữ liệu</button><button class="primary" onclick="backup()">Sao lưu JSON</button></div></div><div id="content"></div></main></div>
@@ -213,7 +239,7 @@ function payrollPage(){
  let overtimeHours=m.overtimeHours.reduce((a,h)=>a+(Number(h)||0),0),overtimeTotal=overtimeHours*OVERTIME_RATE,total=baseTotal+overtimeTotal;
  document.getElementById('content').innerHTML=`<div class="toolbar" style="margin-bottom:14px"><select id="monthSelect" onchange="selectedMonth=Number(this.value);payrollPage()">${db.months.map((x,i)=>`<option value="${i}" ${i===selectedMonth?'selected':''}>${esc(x.title)}</option>`).join('')}</select><button class="outline" onclick="importPayroll()">Nhập Excel</button><button class="outline" onclick="exportPayroll()">Xuất Excel</button></div>
  <div class="cards">${stat('Tổng số ca',count+' ca','Tất cả ca trong tháng')}${stat('Tiền lương + tăng ca',money(total),'Lương ca '+money(baseTotal))}${stat('Tiền tăng ca',money(overtimeTotal),overtimeHours+' giờ × '+money(OVERTIME_RATE))}</div>
- <div class="panel"><div class="panelhead"><h2>${esc(m.title)}</h2><span class="muted">Nhấn ô để bật / tắt ca</span></div><div class="payrollgrid"><table><thead><tr><th>Ca / Ngày</th>${m.days.map(d=>`<th>${d||''}</th>`).join('')}<th>Lương / ca</th><th>Số công</th><th>Thành tiền</th></tr></thead><tbody>
+ <div class="panel"><div class="panelhead"><h2>${esc(m.title)}</h2><span class="muted">Nhấn ô để bật / tắt ca</span></div><div class="payrollgrid"><table class="payroll-fit"><colgroup><col class="payroll-label-col">${m.days.map(()=>'<col class="payroll-day-col">').join('')}<col class="payroll-rate-col"><col class="payroll-count-col"><col class="payroll-total-col"></colgroup><thead><tr><th>Ca / Ngày</th>${m.days.map(d=>`<th>${d||''}</th>`).join('')}<th>Lương / ca</th><th>Số công</th><th>Thành tiền</th></tr></thead><tbody>
  ${m.shifts.map((s,si)=>{let n=s.marks.filter(Boolean).length;return `<tr><td><b>Ca ${s.shift}</b></td>${m.days.map((d,di)=>`<td><button class="mark ${s.marks[di]?'on':''}" title="Ngày ${d}" onclick="toggleMark(${si},${di})">${s.marks[di]?'✓':''}</button></td>`).join('')}<td><input class="input" style="width:100px;padding:6px" type="number" min="0" value="${s.rate}" onchange="setRate(${si},this.value)"></td><td>${n}</td><td class="salary">${money(n*s.rate)}</td></tr>`}).join('')}
  <tr><td><b>Tăng ca (giờ)</b></td>${m.days.map((d,di)=>`<td><input class="input" aria-label="Số giờ tăng ca ngày ${d}" title="Nhập số giờ tăng ca ngày ${d}" style="width:58px;padding:6px;text-align:center" type="number" min="0" step="0.25" value="${Number(m.overtimeHours[di])||0}" onchange="setOvertime(${di},this.value)"></td>`).join('')}<td colspan="3" class="salary">${overtimeHours} giờ · ${money(overtimeTotal)}</td></tr>
  </tbody><tfoot><tr><th colspan="${m.days.length+2}" style="text-align:right">TỔNG CỘNG</th><th>${count} công</th><th>${money(total)}</th></tr></tfoot></table></div></div>
@@ -242,6 +268,14 @@ function excelDateToVN(value){
 function importLoan(){readFile(w=>{let a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:true});let rows=a.slice(4).filter(r=>r[1]);if(!confirm('Thay danh sách khoản vay hiện tại bằng '+rows.length+' dòng trong file?'))return;db.loans=rows.map((r,i)=>({id:Date.now()+i,name:String(r[1]),amount:Number(r[2]||0),note:excelDateToVN(r[3]),paid:0}));persist();render()})}
 function importSchedule(){readFile(w=>{let a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1});if(!confirm('Thay lịch học hiện tại bằng dữ liệu trong file?'))return;let rows=a.filter(r=>r[0]&&String(r[0]).includes('Thứ')||r[0]==='Chủ nhật');if(rows.length&&rows.some(r=>['Sáng','Chiều','Tối'].includes(r[2]))){let map={};rows.forEach(r=>{let day=String(r[0]),d=map[day]||(map[day]={day,date:r[1]||'',sessions:[]});d.sessions.push({name:r[2],start:r[3]||'',end:r[4]||'',note:r[5]||''})});db.schedule=Object.values(map)}else{let legacy=a.slice(3,10);db.schedule=legacy.filter(r=>r[0]).map(r=>({day:r[0],date:r[4]||'',morning:r[1]||'',afternoon:r[2]||'',evening:r[3]||''}))}persist();render()})}
 function importPayroll(){readFile(w=>{let s=w.Sheets[w.SheetNames[0]],a=XLSX.utils.sheet_to_json(s,{header:1}),months=[];for(let r=0;r<a.length;r++){if(a[r][0]==='CA'&&String(a[r][1]||'').includes('LƯƠNG THÁNG')){let m={title:a[r][1],days:(a[r+1]||[]).slice(1,32),shifts:[]};for(let k=r+2;k<r+5;k++){let row=a[k]||[];if(row[0])m.shifts.push({shift:Number(row[0]),marks:Array.from({length:31},(_,i)=>row[i+1]==='X'),rate:Number(row[32]||0)})}months.push(m)}}if(!months.length){alert('Không tìm thấy cấu trúc bảng chấm lương phù hợp.');return}if(!confirm('Thay toàn bộ bảng chấm lương bằng '+months.length+' tháng từ file?'))return;db.months=months;selectedMonth=months.length-1;persist();render()})}
+function toggleSidebar(){
+ const app=document.querySelector('.app');
+ const collapsed=app.classList.toggle('sidebar-collapsed');
+ try{localStorage.setItem('mydesk_sidebar_collapsed',collapsed?'1':'0')}catch(e){}
+ const btn=document.getElementById('sidebarToggle');
+ if(btn){btn.setAttribute('aria-label',collapsed?'Mở rộng menu':'Thu gọn menu');btn.title=collapsed?'Mở rộng menu':'Thu gọn menu'}
+}
+try{if(localStorage.getItem('mydesk_sidebar_collapsed')==='1')document.querySelector('.app').classList.add('sidebar-collapsed')}catch(e){}
 render();
 initCloud();
 </script></body></html>
