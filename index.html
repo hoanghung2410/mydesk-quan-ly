@@ -97,7 +97,7 @@ const initial={"loans": [{"id": 1, "name": "Nguyễn Duy Hưng", "amount": 11000
 let db=JSON.parse(localStorage.getItem('mydesk_data')||'null')||initial;
 if(!db.loans)db.loans=[]; if(!db.schedule)db.schedule=[];if(!db.months)db.months=[];
 // Bổ sung dữ liệu tăng ca tương thích với dữ liệu cũ, không ghi đè các ngày/ca hiện có.
-const OVERTIME_RATE=26000;
+const OVERTIME_RATE=20000;
 db.months.forEach(m=>{if(!Array.isArray(m.overtimeHours))m.overtimeHours=Array.from({length:m.days?.length||31},()=>0);else m.overtimeHours=Array.from({length:m.days?.length||31},(_,i)=>Math.max(0,Number(m.overtimeHours[i])||0));});
 let tab='overview', selectedMonth=Math.max(0,db.months.length-1), searchText='';
 const money=n=>Number(n||0).toLocaleString('vi-VN')+' ₫';
